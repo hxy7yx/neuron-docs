@@ -63,7 +63,7 @@ Take the default prefix `neuron/${app}`, a northbound application named `mqtt-v2
 | Write response | `neuron/mqtt-v2/modbus-1/write/response` | Publish | No |
 
 - The plugin subscribes to the write request topic of a device once the device is first subscribed, and unsubscribes when all groups of the device are unsubscribed.
-- `+` and `#` in names are replaced by `_` in topics, the messages keep the original names.
+- `${device}` uses the southbound device name as configured. When `${app}` and `${group}` are expanded in a topic, `+` and `#` in those names become `_`. Messages use the original names.
 - After changing the topic prefix, the northbound application name or the southbound device name, all topics are updated, and the retained states under the old topics are cleared.
 
 ## Status Messages
@@ -150,6 +150,8 @@ Click the MQTT V2 application card on the **North Apps** page, then **Add Subscr
   - With variables, the topic follows changes of the prefix and the names. For example, to publish each group to its own topic, use `${prefix}/${device}/${group}`.
 
 Multiple groups of a device share the state and write request topics of the device. By default, the data of the groups is also published to the same data topic, distinguished by the `group` field of the data messages.
+
+MQTT V2 rejects subscriptions to southbound devices whose names contain the MQTT wildcards `+` or `#`, including when a custom data topic is configured. The same rule applies when renaming a device subscribed by MQTT V2. The HTTP API returns `400 Bad Request` with `{"error": 4017}`. See [MQTT V2 error codes](../../../api/error-code.md#mqtt-v2-error-codes).
 
 ## Operation and Maintenance
 

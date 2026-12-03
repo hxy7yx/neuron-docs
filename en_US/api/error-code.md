@@ -113,6 +113,10 @@ This document describes the errors that neuron will reply to sender when calling
 * 3021    plugin does not support scan tags
 * 3022    plugin does not support test reading
 
+## MQTT V2 error codes
+
+* 4017 (`NEU_ERR_MQTT_V2_DEVICE_NAME_INVALID`) The device name used in an MQTT V2 subscription contains `+` or `#`. 
+
 ## FILE error codes
 
 * 4100  string too long

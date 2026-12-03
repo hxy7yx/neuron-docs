@@ -63,7 +63,7 @@ MQTT V2 与 [MQTT](../mqtt/overview.md) 插件可以同时使用，MQTT 插件�
 | 写响应 | `neuron/mqtt-v2/modbus-1/write/response` | 发布 | 否 |
 
 - 设备第一次被订阅时，插件开始订阅它的写请求 topic；该设备的所有组都取消订阅后，插件停止订阅。
-- 名称中的 `+` 和 `#` 在 topic 中会被替换为 `_`，消息内容中仍使用原名。
+- Topic 中的 `${device}` 使用南向设备原名。`${app}` 和 `${group}` 展开到 Topic 时，名称中的 `+` 和 `#` 会替换为 `_`。消息内容中的名称仍使用原名。
 - 修改 Topic 前缀、北向应用名或南向设备名后，所有 topic 会随之更新，旧 topic 下的 retain 状态会被清除。
 
 ## 状态消息
@@ -150,6 +150,8 @@ POST /api/v2/node/properties
   - 使用变量时，修改前缀或名称后 topic 会自动更新。例如，要让每个组发布到单独的 topic，可以填 `${prefix}/${device}/${group}`。
 
 同一设备的多个组共用该设备的状态和写请求 topic。默认情况下，各组的数据也发布到同一个数据 topic，可通过数据消息中的 `group` 字段区分。
+
+MQTT V2 拒绝订阅名称包含 MQTT 通配符 `+` 或 `#` 的南向设备，自定义数据 Topic 时也会检查设备名。已被 MQTT V2 订阅的设备改名时，新名称同样需要符合这条规则。HTTP API 返回 `400 Bad Request`，响应体为 `{"error": 4017}`。详见 [MQTT V2 错误码](../../../api/error-code.md#mqtt-v2-错误码)。
 
 ## 运行与维护
 

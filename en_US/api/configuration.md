@@ -183,6 +183,7 @@ Neuron provide a series of API services for IIoT platform, to query the basic in
 * 400
   * 2013 node not allow update
   * 2015 node name is empty
+  * 4017 the new name of a southbound device subscribed by MQTT V2 contains `+` or `#`
 * 404
   * 2003 node not exist
 * 409
@@ -1290,6 +1291,8 @@ To update both group name and interval:
 ### Response Status
 
 * 200 OK
+* 400
+  * 4017 the southbound device name in an MQTT V2 subscription contains `+` or `#`
 * 404
   * 2106 group not exist
 
@@ -1335,6 +1338,8 @@ To update both group name and interval:
 ### Response Status
 
 * 200 OK
+* 400
+  * 4017 the southbound device name in an MQTT V2 subscription contains `+` or `#`
 * 404
   * 2106 group not exist
 
@@ -1392,6 +1397,8 @@ To update both group name and interval:
 ### Response Status
 
 * 200 OK
+* 400
+  * 4017 the southbound device name in an MQTT V2 subscription contains `+` or `#`
 * 404
   * 2106 group not exist
 
